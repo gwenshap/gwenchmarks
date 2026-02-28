@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gwenchmarks Manifesto</title>
+    <meta
+      name="description"
+      content="The purpose of Gwenchmarks: benchmarks in service of truth, clarity, and useful engineering judgment."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f0c;
+        --panel: rgba(7, 12, 9, 0.84);
+        --line: rgba(151, 255, 184, 0.22);
+        --text: #d8ffe2;
+        --muted: #8eb79c;
+        --hot: #97ffb8;
+        --warn: #ffe38a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        background:
+          radial-gradient(circle at top, rgba(84, 180, 108, 0.2), transparent 38%),
+          linear-gradient(180deg, #08110b 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: "Iosevka", "JetBrains Mono", "SFMono-Regular", monospace;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(rgba(151, 255, 184, 0.06), rgba(151, 255, 184, 0.01)),
+          repeating-linear-gradient(
+            180deg,
+            transparent 0,
+            transparent 3px,
+            rgba(151, 255, 184, 0.025) 3px,
+            rgba(151, 255, 184, 0.025) 4px
+          );
+        opacity: 0.8;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: 0 0 0 1px rgba(151, 255, 184, 0.06), 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      h1,
+      h2,
+      p,
+      ol {
+        margin: 0;
+      }
+
+      .prompt,
+      .footer {
+        color: var(--muted);
+      }
+
+      .prompt {
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.05;
+        text-transform: lowercase;
+        color: var(--hot);
+        text-shadow: 0 0 12px rgba(151, 255, 184, 0.22);
+      }
+
+      .eyebrow {
+        margin-top: 10px;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: var(--warn);
+      }
+
+      .panel {
+        margin-top: 28px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: rgba(8, 16, 11, 0.76);
+      }
+
+      .panel h2 {
+        margin-bottom: 16px;
+        color: var(--hot);
+        font-size: 1.1rem;
+      }
+
+      .panel p {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .panel p + p {
+        margin-top: 16px;
+      }
+
+      .terminal-block {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px dashed var(--line);
+      }
+
+      .principles-title {
+        margin-bottom: 12px;
+        color: var(--hot);
+      }
+
+      .principles-list {
+        margin: 0;
+        padding-left: 24px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .principles-list li + li {
+        margin-top: 4px;
+      }
+
+      a {
+        color: var(--hot);
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(151, 255, 184, 0.35);
+      }
+
+      a:hover,
+      a:focus-visible {
+        color: var(--warn);
+        border-bottom-color: var(--warn);
+      }
+
+      .footer {
+        margin-top: 24px;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 14px;
+        }
+
+        main {
+          padding: 18px;
+        }
+
+        .panel p,
+        .principles-list {
+          font-size: 0.92rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="prompt">gwen@gwenchmarks:~$ cat manifesto.txt</div>
+      <h1>the gwenchmarks manifesto</h1>
+      <p class="eyebrow">
+        in defense of honest measurement, skeptical inquiry, and fewer benchmarketing
+        crimes
+      </p>
+
+      <section class="panel">
+        <h2>preamble</h2>
+        <p>
+          When in the course of software events it becomes necessary to compare one
+          database, system, or design against another, it is too often the custom of
+          our industry to summon charts without context, numbers without discipline,
+          and conclusions without shame. Thus are benchmarks turned from instruments of
+          illumination into engines of confusion.
+        </p>
+        <p>
+          Yet a benchmark, rightly constructed, is a thing of considerable virtue. It
+          may reveal the temper of a system under stress, the shape of a workload, the
+          hidden tax of a design decision, or the bargain struck between latency,
+          throughput, and cost. It may instruct the curious, warn the incautious, and
+          provide engineers with grounds more solid than opinion or vibes.
+        </p>
+        <p>
+          Therefore Gwenchmarks is established for a plain and honorable purpose: to
+          furnish every developer with the tools and habits required to run meaningful
+          benchmarks, to interpret the resulting evidence with care, and to resist the
+          glittering frauds of benchmarketing nonsense.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>articles of intent</h2>
+        <p>
+          We hold that a benchmark ought to answer a real question, not merely flatter
+          a favored product. We hold that workloads must resemble the world they claim
+          to represent. We hold that warm caches, peculiar hardware, silent failures,
+          omitted caveats, and selective graphs are not harmless omissions but forms of
+          misdirection.
+        </p>
+        <p>
+          We reject the doctrine that bigger numbers alone are wisdom. We reject the
+          convenient concealment of setup, variance, limitations, and tradeoffs. We
+          reject the notion that a single heroic chart may stand in place of method.
+        </p>
+        <p>
+          In their stead, Gwenchmarks shall aspire to clarity over spectacle, repeatable
+          method over theater, and understanding over victory laps. The object is not to
+          crown winners by proclamation, but to help engineers discover what is true,
+          what is uncertain, and what would need to change for the result to differ.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>what shall be built here</h2>
+        <p>
+          Here shall be assembled a free and open course on the practice of benchmarking
+          databases: how to design experiments, how to control conditions, how to
+          measure tails as well as averages, how to recognize misleading methodology,
+          and how to publish conclusions without committing statistical vandalism.
+        </p>
+        <p>
+          We further affirm that not every worthy benchmark must be grand in scale or
+          ruinous in effort. There is great value in the modest experiment, carefully
+          bounded and swiftly executed, which answers a single material question:
+          whether one index serves better than another, whether a schema choice exacts a
+          tax, whether a workload improves or degrades under a proposed change. Such
+          experiments may often be run in an afternoon, and they are no less noble for
+          their brevity.
+        </p>
+        <p>
+          Neither shall we neglect the larger trials: the full suites, the broader
+          workload models, the elaborate preparations by which a system is examined in
+          more complete measure. These have their proper place. Gwenchmarks shall teach
+          developers when a narrow experiment is sufficient, when a more comprehensive
+          benchmark is demanded, and how to interpret each without fear, confusion, or
+          misplaced certainty.
+        </p>
+        <p>
+          If this work prospers, then fewer developers shall be bullied by glossy
+          dashboards, fewer teams shall purchase on the strength of benchmark theater,
+          and more people shall be equipped to ask the only question that matters: what,
+          precisely, does this result mean?
+        </p>
+
+        <div class="terminal-block">
+          <p class="principles-title">gwenchmarks principles:</p>
+          <ol class="principles-list">
+            <li>measure what matters</li>
+            <li>fit the benchmark to the question</li>
+            <li>reveal the setup</li>
+            <li>name the tradeoffs</li>
+            <li>distrust easy wins</li>
+            <li>publish enough detail to be challenged</li>
+            <li>never confuse marketing with science</li>
+          </ol>
+        </div>
+      </section>
+
+      <p class="footer">
+        <a href="/index.html">return to the bunker</a>
+      </p>
+    </main>
+  </body>
+</html>
