@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gwenchmarks.com</title>
+    <meta
+      name="description"
+      content="Gwen's benchmark lab. Make database go purrrrrr."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f0c;
+        --bg-accent: #122017;
+        --panel: rgba(7, 12, 9, 0.84);
+        --line: rgba(151, 255, 184, 0.22);
+        --text: #d8ffe2;
+        --muted: #8eb79c;
+        --hot: #97ffb8;
+        --warn: #ffe38a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        background:
+          radial-gradient(circle at top, rgba(84, 180, 108, 0.2), transparent 38%),
+          linear-gradient(180deg, #08110b 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: "Iosevka", "JetBrains Mono", "SFMono-Regular", monospace;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(rgba(151, 255, 184, 0.06), rgba(151, 255, 184, 0.01)),
+          repeating-linear-gradient(
+            180deg,
+            transparent 0,
+            transparent 3px,
+            rgba(151, 255, 184, 0.025) 3px,
+            rgba(151, 255, 184, 0.025) 4px
+          );
+        opacity: 0.8;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: 0 0 0 1px rgba(151, 255, 184, 0.06), 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      .prompt {
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      h1,
+      h2,
+      p,
+      pre {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.6rem);
+        line-height: 1.05;
+        text-transform: lowercase;
+        color: var(--hot);
+        text-shadow: 0 0 12px rgba(151, 255, 184, 0.22);
+      }
+
+      .tagline {
+        margin-top: 10px;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        color: var(--warn);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        margin-top: 28px;
+      }
+
+      .panel {
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: rgba(8, 16, 11, 0.76);
+      }
+
+      .panel-title {
+        margin-bottom: 12px;
+        color: var(--muted);
+      }
+
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        line-height: 1.25;
+        font-size: 0.98rem;
+      }
+
+      .blurb {
+        margin-top: 20px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .status {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px dashed var(--line);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .metric {
+        padding: 12px;
+        border: 1px solid rgba(151, 255, 184, 0.16);
+        background: rgba(151, 255, 184, 0.04);
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--hot);
+      }
+
+      .footer {
+        margin-top: 24px;
+        color: var(--muted);
+      }
+
+      .blink {
+        animation: blink 1.1s steps(1) infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 14px;
+        }
+
+        main {
+          padding: 18px;
+        }
+
+        .grid,
+        .status {
+          grid-template-columns: 1fr;
+        }
+
+        pre {
+          font-size: 0.84rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="prompt">gwen@gwenchmarks:~$ ./launch_placeholder_site.sh</div>
+      <h1>gwenchmarks.com</h1>
+      <p class="tagline">make database go purrrrrr</p>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-title">/ ascii cat /</div>
+          <pre>
+ /\_/\\
+( o.o )
+ > ^ <
+
+   |\__/,|   (`\
+ _.|o o  |_   ) )
+-(((---(((--------
+          </pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">/ benchmark notes /</div>
+          <pre>
+target: postgres-shaped things
+mode:   absurdly curious
+goal:   lower latency
+
+[todo]
+- poke query plans
+- stress weird indexes
+- count cache misses
+- reward fast cats
+          </pre>
+        </section>
+      </div>
+
+      <p class="blurb">
+        Gwen's benchmark bunker is booting. Expect tiny SQL crimes, explain analyze
+        screenshots, cache-friendly experiments, and an unreasonable number of test runs
+        dedicated to shaving milliseconds off the clock.
+      </p>
+
+      <section class="status">
+        <div class="metric">
+          <strong>purr/sec</strong>
+          11.7k simulated
+        </div>
+        <div class="metric">
+          <strong>tail latency</strong>
+          still being chased
+        </div>
+        <div class="metric">
+          <strong>site status</strong>
+          placeholder online<span class="blink">_</span>
+        </div>
+      </section>
+
+      <pre class="footer">
+system message: benchmarks incoming
+eta: whenever the cat finishes profiling
+      </pre>
+    </main>
+  </body>
+</html>
